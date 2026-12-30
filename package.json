@@ -1,0 +1,26 @@
+{
+  "name": "oradraw",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Oradraw — 浏览器本地运行的超级图片工具箱",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "prepare:assets": "node scripts/copy-ocr-assets.mjs && node scripts/copy-ai-assets.mjs",
+    "prepare:ai": "node scripts/fetch-ai-models.mjs && node scripts/copy-ai-assets.mjs",
+    "prepare:optional": "node scripts/prepare-optional-models.mjs",
+    "dev": "npm run dev -w @oradraw/web",
+    "build": "npm run build -w @oradraw/web",
+    "preview": "npm run preview -w @oradraw/web",
+    "desktop:start": "npm run start -w @oradraw/desktop",
+    "desktop:smoke": "npm run smoke -w @oradraw/desktop",
+    "desktop:build": "npm run build -w @oradraw/web && npm run build -w @oradraw/desktop",
+    "typecheck": "npm run typecheck -w @oradraw/web && npm run typecheck -w @oradraw/core",
+    "test": "npm run test -w @oradraw/core",
+    "smoke": "node scripts/smoke.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "verify": "npm run typecheck && npm test && npm run build && npm run smoke && npm run e2e"
+  }
+}

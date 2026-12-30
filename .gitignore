@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.claude/
+
+# 构建产物与发布包
+release/
+
+# 由 prepare 脚本生成 / 下载的资源（见 README 快速开始）
+apps/web/public/ort/
+apps/web/public/tesseract/
+apps/web/public/tessdata/
+apps/web/public/models/

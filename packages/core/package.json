@@ -1,0 +1,40 @@
+{
+  "name": "@oradraw/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Oradraw 图片处理引擎：与 UI 无关的纯函数，可被 Web / 桌面 / 移动端复用",
+  "exports": {
+    ".": "./src/index.ts",
+    "./codecs": "./src/codecs.ts",
+    "./creative": "./src/creative.ts",
+    "./grade": "./src/grade.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@jsquash/avif": "^2.1.1",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/oxipng": "^2.3.0",
+    "@jsquash/webp": "^1.5.0",
+    "canvg": "^4.0.3",
+    "colorjs.io": "^0.7.1",
+    "colorthief": "^3.5.0",
+    "exifr": "^7.1.3",
+    "fflate": "^0.8.4",
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2",
+    "heic2any": "^0.0.4",
+    "pdf-lib": "^1.17.1",
+    "pica": "^10.0.3",
+    "piexifjs": "^1.0.6",
+    "pixelmatch": "^8.0.0",
+    "svgo": "^4.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.0"
+  }
+}

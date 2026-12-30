@@ -1,0 +1,131 @@
+/* Oradraw · 溯风设计令牌
+   冷纸底 / 墨蓝主色 / 紫青与氦黄点缀 / 细线直角 */
+@font-face {
+  font-family: "Smiley Sans";
+  src: url("/fonts/SmileySans-Oblique.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font-body: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Smiley Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --bg: #eef0f3;
+  --surface: #f8f9fb;
+  --surface-2: #e7eaef;
+  --surface-3: #dde2e9;
+  --text: #14213d;
+  --text-2: #364563;
+  --muted: #667289;
+  --line: #cdd3dd;
+  --line-2: #aeb7c7;
+  --line-strong: #14213d;
+  --primary: #14213d;
+  --primary-fg: #f5f7fa;
+  --primary-hover: #22365f;
+  --purple: #5546c8;
+  --cyan: #0c8795;
+  --yellow: #f0de45;
+  --yellow-ink: #14213d;
+  --yellow-soft: #f8f0b4;
+  --ok: #1c7a4c;
+  --danger: #c23a2b;
+  --overlay: rgba(10, 16, 30, 0.55);
+  --grid-line: rgba(20, 33, 61, 0.055);
+  --shadow: 0 18px 40px rgba(20, 33, 61, 0.14);
+  --shadow-sm: 0 6px 18px rgba(20, 33, 61, 0.1);
+
+  --radius: 0px;
+  --sidebar-w: 236px;
+  --header-h: 60px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b111e;
+  --surface: #101929;
+  --surface-2: #17233a;
+  --surface-3: #1f2f4c;
+  --text: #e9eef7;
+  --text-2: #c0cbe0;
+  --muted: #8593ad;
+  --line: #253352;
+  --line-2: #38496e;
+  --line-strong: #8ea4d3;
+  --primary: #e9eef7;
+  --primary-fg: #0b111e;
+  --primary-hover: #ffffff;
+  --purple: #9a90ff;
+  --cyan: #3cbccb;
+  --yellow: #f0de45;
+  --yellow-ink: #14213d;
+  --yellow-soft: #3b3716;
+  --ok: #5fd39a;
+  --danger: #ff8577;
+  --overlay: rgba(2, 5, 12, 0.72);
+  --grid-line: rgba(233, 238, 247, 0.045);
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* 液态玻璃主题：中性冷灰磨砂玻璃，尽量少的色彩干扰 */
+[data-theme="glass"] {
+  color-scheme: light;
+  --bg: #eef0f4;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.82);
+  --surface-3: rgba(255, 255, 255, 0.94);
+  --text: #161d2e;
+  --text-2: #333e54;
+  --muted: #5f6b80;
+  --line: rgba(255, 255, 255, 0.75);
+  --line-2: rgba(22, 29, 46, 0.12);
+  --line-strong: #161d2e;
+  --primary: #161d2e;
+  --primary-fg: #f6f7fa;
+  --primary-hover: #26314a;
+  --purple: #5146c4;
+  --cyan: #0d7f8c;
+  --yellow: #f0de45;
+  --yellow-ink: #161d2e;
+  --yellow-soft: rgba(240, 222, 69, 0.26);
+  --ok: #1c7a4c;
+  --danger: #c23a2b;
+  --overlay: rgba(22, 29, 46, 0.28);
+  --grid-line: rgba(22, 29, 46, 0.05);
+  --shadow: 0 24px 48px -24px rgba(30, 40, 70, 0.22);
+  --shadow-sm: 0 12px 28px -18px rgba(30, 40, 70, 0.2);
+}
+
+/* 拟态主题：柔和同色系浮雕（Neumorphism），浅冷灰蓝底 + 左上亮光 / 右下柔影 */
+[data-theme="neumorphism"] {
+  color-scheme: light;
+  --bg: #e6ebf2;
+  --surface: #e9eef5;
+  --surface-2: #dde5ef;
+  --surface-3: #d2dce9;
+  --text: #1c2a44;
+  --text-2: #3b4b67;
+  --muted: #65748b;
+  --line: rgba(255, 255, 255, 0.62);
+  --line-2: #c5d0df;
+  --line-strong: #2b4470;
+  --primary: #2b4470;
+  --primary-fg: #f5f8fc;
+  --primary-hover: #22365f;
+  --purple: #5146c4;
+  --cyan: #0c8795;
+  --yellow: #f0de45;
+  --yellow-ink: #14213d;
+  --yellow-soft: #f7efb6;
+  --ok: #1c7a4c;
+  --danger: #c23a2b;
+  --overlay: rgba(20, 33, 61, 0.35);
+  --grid-line: rgba(20, 33, 61, 0.035);
+  --shadow: 14px 14px 32px rgba(163, 177, 198, 0.55), -14px -14px 32px rgba(255, 255, 255, 0.85);
+  --shadow-sm: 8px 8px 18px rgba(163, 177, 198, 0.5), -8px -8px 18px rgba(255, 255, 255, 0.82);
+}
