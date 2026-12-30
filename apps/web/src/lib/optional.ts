@@ -69,7 +69,7 @@ export const OPTIONAL_MODELS: OptionalModelDef[] = [
   },
 ];
 
-export const MODEL_PACK_FILE = 'oradraw-models-0.29.0.zip';
+export const MODEL_PACK_FILE = 'oradraw-models-0.29.1.zip';
 export const OPTIONAL_MANIFEST_URL = `${BASE}models/optional/manifest.json`;
 
 export interface ManifestFile {
@@ -174,9 +174,10 @@ export async function clearOptionalModelCache(id?: OptionalModelId): Promise<num
   return removed;
 }
 
-export type BuiltinModelId = 'modnet' | 'swin';
+export type BuiltinModelId = 'ormbg' | 'modnet' | 'swin';
 
 const BUILTIN_CACHE_PATHS: Record<BuiltinModelId, string> = {
+  ormbg: '/models/onnx-community/ormbg-ONNX/',
   modnet: '/models/Xenova/modnet/',
   swin: '/models/Xenova/swin2SR-lightweight-x2-64/',
 };

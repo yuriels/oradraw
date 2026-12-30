@@ -244,7 +244,7 @@ export const TOOLS: ToolMeta[] = [
     category: 'ai',
     nameKey: 'tool.aiCutout.name',
     descKey: 'tool.aiCutout.desc',
-    stack: 'Transformers.js · MODNet',
+    stack: 'Transformers.js · ORMBg · MODNet',
   },
   {
     id: 'ai-upscale',

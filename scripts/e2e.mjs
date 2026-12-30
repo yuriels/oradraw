@@ -425,6 +425,9 @@ try {
     statCount: document.querySelectorAll('.about-summary > div').length,
     introShown: Boolean(document.querySelector('.about-intro-card')),
     updatePanel: Boolean(document.querySelector('.about-update-section')),
+    updatePlatform: document.querySelector('.about-update-platform')?.textContent?.trim() || '',
+    updateSource: document.querySelector('#update-source')?.value || '',
+    updateCheck: Boolean(document.querySelector('.about-update-check')),
     desktopFoot: Boolean(document.querySelector('.about-desktop-foot')),
     features: document.querySelectorAll('.about-feature').length,
     stack: document.querySelectorAll('.about-stack-item').length,
@@ -437,7 +440,16 @@ try {
     '关于页展示项目介绍与导航入口',
     JSON.stringify(aboutPage),
   );
-  assert(!aboutPage.updatePanel && !aboutPage.desktopFoot && !aboutPage.overflow, '网页版不显示更新检测与桌面端页脚信息且关于页无横向溢出', JSON.stringify(aboutPage));
+  assert(
+    aboutPage.updatePanel &&
+      aboutPage.updateCheck &&
+      aboutPage.updatePlatform === 'Web / PWA' &&
+      aboutPage.updateSource === 'https://github.com/yuriels/oradraw' &&
+      !aboutPage.desktopFoot &&
+      !aboutPage.overflow,
+    '网页版关于页提供更新检测且不显示桌面端页脚信息、无横向溢出',
+    JSON.stringify(aboutPage),
+  );
   await gotoHash('#/license', '开源许可');
   const licensePage = await evaluate(`({ hash: location.hash, title: document.querySelector('h1')?.textContent?.trim() || '', items: document.querySelectorAll('.about-item').length })`);
   assert(licensePage.hash === '#/license' && licensePage.title === '开源许可' && licensePage.items > 20, '开源许可页位于 #/license', JSON.stringify(licensePage));

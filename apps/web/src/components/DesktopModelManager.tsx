@@ -16,6 +16,7 @@ import {
 } from '../lib/optional';
 
 const BUILTIN_MODELS: { id: BuiltinModelId; bytes: number; nameKey: I18nKey; useKey: I18nKey }[] = [
+  { id: 'ormbg', bytes: 44_315_205, nameKey: 'model.ormbg.name', useKey: 'model.ormbg.use' },
   { id: 'modnet', bytes: 6_632_188, nameKey: 'model.modnet.name', useKey: 'model.modnet.use' },
   { id: 'swin', bytes: 7_082_844, nameKey: 'model.swin.name', useKey: 'model.swin.use' },
 ];

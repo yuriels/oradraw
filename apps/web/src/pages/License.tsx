@@ -59,6 +59,7 @@ const LIBS: Lib[] = [
   { name: 'Tesseract.js', url: 'https://github.com/naptha/tesseract.js', license: 'Apache-2.0', use: { zh: 'OCR 文字识别（含 eng / chi_sim 语言包）', en: 'OCR text recognition (with eng / chi_sim language data)' } },
   { name: 'Transformers.js', url: 'https://github.com/huggingface/transformers.js', license: 'Apache-2.0', use: { zh: 'AI 推理管线（背景移除、图像到图像）', en: 'AI inference pipelines (background removal, image-to-image)' } },
   { name: 'ONNX Runtime Web', url: 'https://github.com/microsoft/onnxruntime', license: 'MIT', use: { zh: '浏览器 WASM 推理运行时', en: 'In-browser WASM inference runtime' } },
+  { name: 'ORMbg', url: 'https://github.com/schirrmacher/ormbg', license: 'Apache-2.0', use: { zh: '通用主体抠图模型权重（onnx-community/ormbg-ONNX，q8）', en: 'General subject cutout model weights (onnx-community/ormbg-ONNX, q8)' } },
   { name: 'MODNet', url: 'https://github.com/ZHKKKe/MODNet', license: 'Apache-2.0', use: { zh: '人像抠图模型权重（Xenova/modnet，q8）', en: 'Portrait matting model weights (Xenova/modnet, q8)' } },
   { name: 'Swin2SR', url: 'https://github.com/mv-lab/swin2sr', license: 'Apache-2.0', use: { zh: '2× 超分模型权重（lightweight，q8）', en: '2× super-resolution model weights (lightweight, q8)' } },
   { name: 'React', url: 'https://github.com/facebook/react', license: 'MIT', use: { zh: '界面框架', en: 'UI framework' } },

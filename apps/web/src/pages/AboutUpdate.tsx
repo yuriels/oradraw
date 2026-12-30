@@ -9,6 +9,7 @@ import {
   setUpdateSource,
   type DesktopUpdateInfo,
 } from '../lib/desktop';
+import { DEFAULT_UPDATE_SOURCE, checkForUpdatesWeb } from '../lib/update';
 
 const FEATURES: { icon: IconName; title: I18nKey; desc: I18nKey }[] = [
   { icon: 'lock', title: 'aboutApp.featureLocalTitle', desc: 'aboutApp.featureLocalDesc' },
@@ -34,7 +35,7 @@ const ERROR_KEYS: Record<string, I18nKey> = {
   http: 'aboutApp.errHttp',
 };
 
-const APP_VERSION_FALLBACK = '0.29.0';
+const APP_VERSION_FALLBACK = '0.29.1';
 // 关于页只展示代表项目，完整列表见「开源许可」页面（License.tsx）
 const OSS_PROJECTS = ['jSquash', 'pica', 'Cropper.js', 'fflate', 'Tesseract.js', 'pdf-lib', 'Transformers.js', 'ONNX Runtime'];
 
@@ -46,7 +47,7 @@ export default function AboutUpdate({ navigate }: { navigate: (path: string) => 
   const bridge = getDesktopBridge();
   const version = bridge?.version || APP_VERSION_FALLBACK;
 
-  const [source, setSource] = useState(() => getUpdateSource());
+  const [source, setSource] = useState(() => getUpdateSource() || (desktop ? '' : DEFAULT_UPDATE_SOURCE));
   const [checking, setChecking] = useState(false);
   const [status, setStatus] = useState<UpdateStatus>('idle');
   const [result, setResult] = useState<DesktopUpdateInfo | null>(null);
@@ -63,7 +64,7 @@ export default function AboutUpdate({ navigate }: { navigate: (path: string) => 
       setStatus('error');
       return;
     }
-    if (!bridge?.checkUpdate) {
+    if (!bridge?.checkUpdate && desktop) {
       setResult(null);
       setError('network');
       setStatus('error');
@@ -73,7 +74,7 @@ export default function AboutUpdate({ navigate }: { navigate: (path: string) => 
     setStatus('checking');
     setError(null);
     try {
-      const info = await bridge.checkUpdate({ source: trimmed });
+      const info = bridge?.checkUpdate ? await bridge.checkUpdate({ source: trimmed }) : await checkForUpdatesWeb(trimmed, version);
       if (!info) {
         setResult(null);
         setError('network');
@@ -226,10 +227,9 @@ export default function AboutUpdate({ navigate }: { navigate: (path: string) => 
         </section>
       )}
 
-      {desktop ? (
-        <section className="about-section about-update-section" id="update">
+      <section className="about-section about-update-section" id="update">
           <div className="about-section-head">
-            <span className="mono">02</span>
+            <span className="mono">{desktop ? '02' : '04'}</span>
             <h2>{t('aboutApp.updateTitle')}</h2>
             <p>{t('aboutApp.updateSub')}</p>
           </div>
@@ -239,7 +239,9 @@ export default function AboutUpdate({ navigate }: { navigate: (path: string) => 
                 <Icon name="info" size={13} />
                 {t('aboutApp.currentVersion', { v: `v${version}` })}
               </span>
-              <span className="about-update-platform mono">{t('aboutApp.platform')}</span>
+              <span className="about-update-platform mono">
+                {desktop ? t('aboutApp.platform') : t('aboutApp.platformWeb')}
+              </span>
             </div>
             <form className="about-update-form" onSubmit={(event) => void checkUpdates(event)} noValidate>
               <label className="about-update-label mono" htmlFor="update-source">
@@ -328,7 +330,6 @@ export default function AboutUpdate({ navigate }: { navigate: (path: string) => 
             ) : null}
           </div>
         </section>
-      ) : null}
 
       {desktop ? (
         <footer className="about-desktop-foot">

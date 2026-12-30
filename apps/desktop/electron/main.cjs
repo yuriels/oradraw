@@ -1126,7 +1126,7 @@ async function runSmoke(win, origin) {
       info.noticeAction === '查看开源许可' &&
       info.noticeNavigation === '#/license';
   const modelsOk =
-    info.modelsTitle === '本地模型管理' && info.modelRows === 5 && /^[2-5]\/5 就绪$/.test(info.modelsReady);
+    info.modelsTitle === '本地模型管理' && info.modelRows === 6 && /^[3-6]\/6 就绪$/.test(info.modelsReady);
   const themeOk =
     info.themeAfterMenu === 'dark' &&
     info.themeNeumorphism &&
@@ -1157,7 +1157,7 @@ async function runSmoke(win, origin) {
     info.aboutInfo.updatePanel &&
     info.aboutInfo.hasInput &&
     info.aboutInfo.checkLabel === '检测更新' &&
-    info.aboutInfo.desktopFoot.includes('ORADRAW · v0.29 · 本机离线处理') &&
+    info.aboutInfo.desktopFoot.includes('ORADRAW · v0.29.1 · 本机离线处理') &&
     info.aboutInfo.desktopFoot.includes('开源许可') &&
     info.aboutInfo.desktopFoot.includes('jSquash · pica · Cropper.js') &&
     (expectUpdate ||

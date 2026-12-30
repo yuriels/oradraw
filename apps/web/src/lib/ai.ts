@@ -4,10 +4,12 @@ import { canvasToBlob, createCanvas, decodeToCanvas, get2d } from '@oradraw/core
  * 本地 AI 推理封装：@huggingface/transformers（Transformers.js v4）+ ONNX Runtime Web。
  * 运行时 WASM 与 ONNX 模型全部自托管在站点静态目录（/ort、/models），不访问任何外部 CDN。
  * 模型：
- *  - 抠图：Xenova/modnet（Apache-2.0，q8 量化约 6.3 MB）—— 人像抠图
+ *  - 通用抠图：onnx-community/ormbg-ONNX（Apache-2.0，q8 量化约 42 MB）—— 商品 / 动物 / 物体等通用主体
+ *  - 人像抠图：Xenova/modnet（Apache-2.0，q8 量化约 6.3 MB）—— 人像 / 证件照
  *  - 超分：Xenova/swin2SR-lightweight-x2-64（Apache-2.0，q8 量化约 6.8 MB）—— 2× 超分辨率
  */
 
+export type CutoutModel = 'general' | 'portrait';
 export type AiModelKind = 'cutout' | 'upscale';
 
 export interface AiEvent {
@@ -20,10 +22,13 @@ export interface AiEvent {
 type Transformers = typeof import('@huggingface/transformers');
 type RawImageInstance = InstanceType<Transformers['RawImage']>;
 
+type PipelineKey = 'cutout-general' | 'cutout-portrait' | 'upscale';
+
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
-const MODELS: Record<AiModelKind, string> = {
-  cutout: 'Xenova/modnet',
-  upscale: 'Xenova/swin2SR-lightweight-x2-64',
+const PIPELINES: Record<PipelineKey, { task: string; repo: string }> = {
+  'cutout-general': { task: 'background-removal', repo: 'onnx-community/ormbg-ONNX' },
+  'cutout-portrait': { task: 'background-removal', repo: 'Xenova/modnet' },
+  upscale: { task: 'image-to-image', repo: 'Xenova/swin2SR-lightweight-x2-64' },
 };
 const MODEL_FILE = 'onnx/model_quantized.onnx';
 
@@ -66,14 +71,15 @@ function loadLib(): Promise<Transformers> {
   return libPromise;
 }
 
-const pipelines = new Map<AiModelKind, Promise<unknown>>();
-function getPipeline(kind: AiModelKind): Promise<unknown> {
+const pipelines = new Map<PipelineKey, Promise<unknown>>();
+function getPipeline(kind: PipelineKey): Promise<unknown> {
   let pending = pipelines.get(kind);
   if (!pending) {
+    const { task, repo } = PIPELINES[kind];
     pending = loadLib().then((mod) =>
       (mod.pipeline as unknown as (task: string, model: string, options: Record<string, unknown>) => Promise<unknown>)(
-        kind === 'cutout' ? 'background-removal' : 'image-to-image',
-        MODELS[kind],
+        task,
+        repo,
         {
           device: 'wasm',
           dtype: 'q8',
@@ -114,6 +120,8 @@ export const UPSCALE_MAX_SIDE = 640;
 export interface CutoutOptions {
   /** 背景色；null / 'transparent' 输出透明背景 */
   background?: string | null;
+  /** general：ORMbg 通用主体（默认）；portrait：MODNet 人像 */
+  model?: CutoutModel;
 }
 
 export interface CutoutResult {
@@ -125,7 +133,23 @@ export interface CutoutResult {
   scaled: boolean;
 }
 
-/** 人像抠图：MODNet 输出带透明通道的主体图与灰度蒙版。 */
+async function runMatting(
+  canvas: HTMLCanvasElement,
+  model: CutoutModel,
+): Promise<{ width: number; height: number; data: Uint8ClampedArray }> {
+  const key: PipelineKey = model === 'portrait' ? 'cutout-portrait' : 'cutout-general';
+  emit({ stage: 'model', progress: 0, file: MODEL_FILE });
+  const pipe = await getPipeline(key);
+  const mod = await loadLib();
+  emit({ stage: 'model', progress: 1, file: MODEL_FILE });
+  emit({ stage: 'inference', progress: 0 });
+  const output = (
+    await (pipe as (image: RawImageInstance) => Promise<RawImageInstance>)(mod.RawImage.fromCanvas(canvas))
+  ).rgba();
+  return { width: canvas.width, height: canvas.height, data: output.data as Uint8ClampedArray };
+}
+
+/** AI 抠图：通用主体使用 ORMBg，人像使用 MODNet，输出带透明通道的主体图与灰度蒙版。 */
 export async function removeBackground(
   blob: Blob,
   name: string,
@@ -134,18 +158,14 @@ export async function removeBackground(
 ): Promise<CutoutResult> {
   const started = performance.now();
   currentOnEvent = onEvent;
+  const model: CutoutModel = options.model === 'portrait' ? 'portrait' : 'general';
   try {
     const source = await decodeToCanvas(blob, name);
     const { canvas, scaled } = shrinkToMaxSide(source, CUTOUT_MAX_SIDE);
     const width = canvas.width;
     const height = canvas.height;
-    emit({ stage: 'model', progress: 0, file: MODEL_FILE });
-    const pipe = await getPipeline('cutout');
-    const mod = await loadLib();
-    emit({ stage: 'model', progress: 1, file: MODEL_FILE });
-    emit({ stage: 'inference', progress: 0 });
-    const output = (await (pipe as (image: RawImageInstance) => Promise<RawImageInstance>)(mod.RawImage.fromCanvas(canvas))).rgba();
-    const data = output.data as Uint8ClampedArray;
+    const output = await runMatting(canvas, model);
+    const data = output.data;
 
     const cutCanvas = createCanvas(width, height);
     get2d(cutCanvas).putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
@@ -198,13 +218,8 @@ export async function extractSubject(blob: Blob, name: string, onEvent?: (event:
     const { canvas, scaled } = shrinkToMaxSide(source, CUTOUT_MAX_SIDE);
     const width = canvas.width;
     const height = canvas.height;
-    emit({ stage: 'model', progress: 0, file: MODEL_FILE });
-    const pipe = await getPipeline('cutout');
-    const mod = await loadLib();
-    emit({ stage: 'model', progress: 1, file: MODEL_FILE });
-    emit({ stage: 'inference', progress: 0 });
-    const output = (await (pipe as (image: RawImageInstance) => Promise<RawImageInstance>)(mod.RawImage.fromCanvas(canvas))).rgba();
-    const data = output.data as Uint8ClampedArray;
+    const output = await runMatting(canvas, 'portrait');
+    const data = output.data;
     const cutCanvas = createCanvas(width, height);
     get2d(cutCanvas).putImageData(new ImageData(new Uint8ClampedArray(data), width, height), 0, 0);
     return { canvas: cutCanvas, width, height, scaled, ms: Math.round(performance.now() - started) };

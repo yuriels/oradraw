@@ -10,10 +10,14 @@ const modelsDir = resolve(root, 'apps/web/public/models');
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || '';
 const endpoint = process.env.HF_ENDPOINT || 'https://huggingface.co';
 
-// 许可：Xenova/modnet 与 Xenova/swin2SR-lightweight-x2-64 均源自 Apache-2.0 项目（MODNet、Swin2SR），详见 THIRD_PARTY_NOTICES.md
+// 许可：Xenova/modnet、onnx-community/ormbg-ONNX、Xenova/swin2SR-lightweight-x2-64 均为 Apache-2.0（MODNet、ORMbg、Swin2SR），详见 THIRD_PARTY_NOTICES.md
 const MODELS = [
   {
     repo: 'Xenova/modnet',
+    files: ['config.json', 'preprocessor_config.json', 'onnx/model_quantized.onnx'],
+  },
+  {
+    repo: 'onnx-community/ormbg-ONNX',
     files: ['config.json', 'preprocessor_config.json', 'onnx/model_quantized.onnx'],
   },
   {

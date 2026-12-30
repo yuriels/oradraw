@@ -1,5 +1,5 @@
 /* Oradraw Service Worker：导航请求走网络优先（离线回退缓存），静态资源走缓存优先 + 后台更新 */
-const CACHE = 'oradraw-shell-v19';
+const CACHE = 'oradraw-shell-v20';
 const OFFLINE_FALLBACK = '/index.html';
 
 self.addEventListener('install', () => {

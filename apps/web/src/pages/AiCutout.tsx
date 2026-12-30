@@ -9,7 +9,7 @@ import { StageEmpty, StageError, SavingsBadge } from '../components/Stage';
 import { Icon } from '../components/Icon';
 import { useImageQueue, type QueueItem } from '../lib/useImageQueue';
 import { useToolRunner } from '../lib/runner';
-import { CUTOUT_MAX_SIDE, removeBackground, type AiEvent } from '../lib/ai';
+import { CUTOUT_MAX_SIDE, removeBackground, type AiEvent, type CutoutModel } from '../lib/ai';
 import { downloadBlob } from '../lib/download';
 import { useI18n } from '../i18n';
 import { TOOL_MAP } from '../tools';
@@ -27,11 +27,14 @@ export default function AiCutoutPage({ initialFiles }: { initialFiles?: File[] }
   const { t } = useI18n();
   const [bgMode, setBgMode] = usePersistedState<BgMode>('ai-cutout.bgMode', 'transparent');
   const [bgColor, setBgColor] = usePersistedState('ai-cutout.bgColor', '#ffffff');
+  const [model, setModel] = usePersistedState<CutoutModel>('ai-cutout.model', 'general', (raw) =>
+    raw === 'portrait' ? 'portrait' : 'general',
+  );
   const [event, setEvent] = useState<AiEvent | null>(null);
 
   const queue = useImageQueue({ initialFiles });
-  const optionsRef = useRef({ bgMode, bgColor });
-  optionsRef.current = { bgMode, bgColor };
+  const optionsRef = useRef({ bgMode, bgColor, model });
+  optionsRef.current = { bgMode, bgColor, model };
 
   const processor = async (item: QueueItem): Promise<ProcessOutput> => {
     const opts = optionsRef.current;
@@ -40,7 +43,7 @@ export default function AiCutoutPage({ initialFiles }: { initialFiles?: File[] }
       item.file,
       item.name,
       (e) => setEvent(e),
-      { background: opts.bgMode === 'transparent' ? null : opts.bgColor },
+      { background: opts.bgMode === 'transparent' ? null : opts.bgColor, model: opts.model },
     );
     return {
       files: [
@@ -48,7 +51,11 @@ export default function AiCutoutPage({ initialFiles }: { initialFiles?: File[] }
         { name: replaceExtension(item.name, 'mask.png'), blob: result.mask, width: result.width, height: result.height },
       ],
       inputSize: item.size,
-      meta: { ms: result.ms, scaled: result.scaled, model: 'MODNet' } satisfies CutoutMeta,
+      meta: {
+        ms: result.ms,
+        scaled: result.scaled,
+        model: opts.model === 'portrait' ? 'MODNet' : 'ORMbg',
+      } satisfies CutoutMeta,
     };
   };
 
@@ -56,7 +63,7 @@ export default function AiCutoutPage({ initialFiles }: { initialFiles?: File[] }
   const busyRef = useRef(runner.busy);
   busyRef.current = runner.busy;
 
-  const paramsKey = `${bgMode}|${bgColor}`;
+  const paramsKey = `${bgMode}|${bgColor}|${model}`;
   const firstKey = useRef(paramsKey);
   const resetResults = queue.resetResults;
   useEffect(() => {
@@ -87,7 +94,16 @@ export default function AiCutoutPage({ initialFiles }: { initialFiles?: File[] }
         <Note>{t('cutout.privacy')}</Note>
       </ParamsSection>
       <ParamsSection title={t('cutout.model')}>
-        <Note>{t('cutout.note')}</Note>
+        <Segmented<CutoutModel>
+          ariaLabel={t('cutout.model')}
+          value={model}
+          onChange={setModel}
+          options={[
+            { value: 'general', label: t('cutout.modelGeneral') },
+            { value: 'portrait', label: t('cutout.modelPortrait') },
+          ]}
+        />
+        <Note>{t(model === 'portrait' ? 'cutout.notePortrait' : 'cutout.noteGeneral')}</Note>
       </ParamsSection>
     </>
   );
@@ -135,7 +151,7 @@ export default function AiCutoutPage({ initialFiles }: { initialFiles?: File[] }
               </div>
               <div className="stage-info-row">
                 <span className="mono">{t('cutout.result', { w: outFile.width ?? '—', h: outFile.height ?? '—', ms: meta.ms ?? 0 })}</span>
-                <span className="tag tag-ghost mono">{meta.model ?? 'MODNet'}</span>
+                <span className="tag tag-ghost mono">{meta.model ?? 'ORMbg'}</span>
                 {maskFile ? <span className="tag tag-ghost mono">{maskFile.name}</span> : null}
               </div>
               {meta.scaled ? <Note tone="warn">{t('cutout.scaled', { n: CUTOUT_MAX_SIDE })}</Note> : null}
