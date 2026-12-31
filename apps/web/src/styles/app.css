@@ -9725,3 +9725,1627 @@ html.is-desktop .app-footer {
     transition: none;
   }
 }
+
+/* ============================================================
+   桌面端统一视觉系统 · Oradraw Clean
+   主色：信赖蓝 / 辅助色：青绿 + 琥珀 / 背景：云雾浅灰 / 文字：墨蓝
+   现代、轻量、清爽、柔和；所有页面共用同一套组件语言
+   ============================================================ */
+html.is-desktop {
+  --d-primary: #3563e9;
+  --d-primary-hover: #2a53cc;
+  --d-primary-soft: #edf2ff;
+  --d-secondary: #0f9d92;
+  --d-secondary-soft: #e7f7f4;
+  --d-accent: #e7a23b;
+  --d-accent-soft: #fff5e4;
+  --d-bg: #f4f6fb;
+  --d-surface: #ffffff;
+  --d-surface-2: #f2f5fa;
+  --d-surface-3: #e8eef7;
+  --d-text: #182234;
+  --d-text-2: #4c5a72;
+  --d-muted: #7a889e;
+  --d-line: #e3e9f2;
+  --d-line-2: #d5dfed;
+  --d-ok: #1b8f6a;
+  --d-danger: #d1495b;
+  --d-shadow-xs: 0 1px 2px rgba(24, 34, 52, 0.04);
+  --d-shadow-sm: 0 1px 2px rgba(24, 34, 52, 0.04), 0 6px 16px rgba(24, 34, 52, 0.05);
+  --d-shadow: 0 2px 6px rgba(24, 34, 52, 0.05), 0 14px 32px rgba(24, 34, 52, 0.08);
+
+  --bg: var(--d-bg);
+  --surface: var(--d-surface);
+  --surface-2: var(--d-surface-2);
+  --surface-3: var(--d-surface-3);
+  --text: var(--d-text);
+  --text-2: var(--d-text-2);
+  --muted: var(--d-muted);
+  --line: var(--d-line);
+  --line-2: var(--d-line-2);
+  --line-strong: var(--d-primary);
+  --primary: var(--d-primary);
+  --primary-fg: #ffffff;
+  --primary-hover: var(--d-primary-hover);
+  --purple: var(--d-primary);
+  --cyan: var(--d-secondary);
+  --yellow: var(--d-accent);
+  --yellow-ink: var(--d-text);
+  --yellow-soft: var(--d-accent-soft);
+  --ok: var(--d-ok);
+  --danger: var(--d-danger);
+  --overlay: rgba(24, 34, 52, 0.36);
+  --grid-line: transparent;
+  --shadow: var(--d-shadow);
+  --shadow-sm: var(--d-shadow-sm);
+  --radius: 10px;
+  --font-display: var(--font-body);
+  color-scheme: light;
+}
+
+/* 液态：克制的磨砂玻璃表面，沿用同一套 Clean 布局与配色 */
+html.is-desktop[data-theme='glass'] {
+  --d-bg: #edf2f9;
+  --d-surface: rgba(255, 255, 255, 0.78);
+  --d-surface-2: rgba(255, 255, 255, 0.56);
+  --d-surface-3: rgba(255, 255, 255, 0.9);
+  --d-line: #dde6f2;
+  --d-line-2: #cdd9e9;
+  --d-shadow-sm: 0 1px 2px rgba(43, 67, 112, 0.04), 0 8px 22px rgba(43, 67, 112, 0.07);
+  --d-shadow: 0 2px 6px rgba(43, 67, 112, 0.05), 0 16px 38px rgba(43, 67, 112, 0.11);
+}
+
+/* 拟态：柔和同色系浮雕，色彩仍使用 Clean 主色与文字色 */
+html.is-desktop[data-theme='neumorphism'] {
+  --d-bg: #e8eef6;
+  --d-surface: #edf2f8;
+  --d-surface-2: #e4ebf4;
+  --d-surface-3: #dbe4ef;
+  --d-text: #1b2a43;
+  --d-text-2: #3b4b67;
+  --d-muted: #65748b;
+  --d-line: rgba(255, 255, 255, 0.72);
+  --d-line-2: #c9d5e4;
+  --d-shadow-xs: 2px 2px 5px rgba(163, 177, 198, 0.36), -2px -2px 5px rgba(255, 255, 255, 0.8);
+  --d-shadow-sm: 5px 5px 12px rgba(163, 177, 198, 0.42), -5px -5px 12px rgba(255, 255, 255, 0.82);
+  --d-shadow: 10px 10px 24px rgba(163, 177, 198, 0.5), -10px -10px 24px rgba(255, 255, 255, 0.85);
+}
+
+html.is-desktop[data-theme='dark'] {
+  --d-primary: #7da2ff;
+  --d-primary-hover: #94b3ff;
+  --d-primary-soft: rgba(125, 162, 255, 0.15);
+  --d-secondary: #45c9bb;
+  --d-secondary-soft: rgba(69, 201, 187, 0.14);
+  --d-accent: #f0b968;
+  --d-accent-soft: rgba(240, 185, 104, 0.14);
+  --d-bg: #0f1624;
+  --d-surface: #172133;
+  --d-surface-2: #1d2a40;
+  --d-surface-3: #25344f;
+  --d-text: #eef3fb;
+  --d-text-2: #b9c6da;
+  --d-muted: #8293ad;
+  --d-line: #28364f;
+  --d-line-2: #364866;
+  --d-ok: #4ecf9c;
+  --d-danger: #ff8a92;
+  --d-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --d-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22), 0 8px 20px rgba(0, 0, 0, 0.22);
+  --d-shadow: 0 4px 10px rgba(0, 0, 0, 0.25), 0 18px 40px rgba(0, 0, 0, 0.34);
+  --primary-fg: #0f172a;
+  --overlay: rgba(3, 8, 18, 0.65);
+  color-scheme: dark;
+}
+
+html.is-desktop body {
+  background: var(--d-bg);
+  background-image: none !important;
+  color: var(--d-text);
+  font-size: 14px;
+}
+
+html.is-desktop .glass-ambient,
+html.is-desktop .glass-ambient * {
+  display: none !important;
+}
+
+html.is-desktop ::selection {
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--d-primary) 48%, transparent);
+  outline-offset: 2px;
+}
+
+html.is-desktop .mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--d-muted);
+}
+
+/* ---- 无网页导航栏：桌面端直接进入内容区，导航与语言切换使用原生菜单 ---- */
+html.is-desktop .app-main {
+  margin-left: 0;
+  background: var(--d-bg);
+}
+
+html.is-desktop .topbar,
+html.is-desktop .topbar-menu,
+html.is-desktop .theme-menu-wrap {
+  display: none !important;
+}
+
+html.is-desktop .topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--d-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+html.is-desktop .topbar-brand > svg {
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(53, 99, 233, 0.2);
+}
+
+html.is-desktop .topbar-brand::after {
+  content: '';
+  width: 1px;
+  height: 16px;
+  margin-left: 4px;
+  background: var(--d-line-2);
+}
+
+html.is-desktop .topbar-title,
+html.is-desktop .topbar-title .mono {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--d-muted);
+}
+
+html.is-desktop .topbar-actions {
+  gap: 8px;
+}
+
+html.is-desktop .topbar-actions .btn-ghost {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--d-line-2);
+  border-radius: 9px;
+  background: var(--d-surface);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .topbar-actions .btn-ghost:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 30%, var(--d-line-2));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--d-text);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+html.is-desktop .topbar-brand > svg {
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(53, 99, 233, 0.2);
+}
+
+html.is-desktop .topbar-brand::after {
+  content: '';
+  width: 1px;
+  height: 16px;
+  margin-left: 4px;
+  background: var(--d-line-2);
+}
+
+html.is-desktop .topbar-title,
+html.is-desktop .topbar-title .mono {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--d-muted);
+}
+
+html.is-desktop .topbar-actions {
+  gap: 8px;
+}
+
+html.is-desktop .topbar-actions .btn-ghost {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--d-line-2);
+  border-radius: 9px;
+  background: var(--d-surface);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .topbar-actions .btn-ghost:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 30%, var(--d-line-2));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .app-content {
+  width: min(1320px, calc(100% - 56px));
+  max-width: none;
+  margin: 0 auto;
+  padding: 26px 0 40px;
+}
+
+/* ---- 按钮 / 输入 / 分段控件 ---- */
+html.is-desktop .btn {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+html.is-desktop .btn-sm {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+html.is-desktop .btn-primary {
+  border-color: var(--d-primary);
+  background: var(--d-primary);
+  color: var(--primary-fg);
+  box-shadow: 0 1px 2px rgba(24, 34, 52, 0.08);
+}
+
+html.is-desktop .btn-primary:hover:not(:disabled) {
+  border-color: var(--d-primary-hover);
+  background: var(--d-primary-hover);
+}
+
+html.is-desktop .btn-outline {
+  border-color: var(--d-line-2);
+  background: var(--d-surface);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .btn-outline:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--d-primary) 38%, var(--d-line-2));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .btn-ghost {
+  border-radius: 9px;
+  color: var(--d-text-2);
+}
+
+html.is-desktop .btn-ghost:hover:not(:disabled) {
+  background: var(--d-surface-2);
+  color: var(--d-text);
+}
+
+html.is-desktop .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--d-text-2);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+html.is-desktop .icon-btn:hover {
+  background: var(--d-surface-2);
+  color: var(--d-text);
+}
+
+html.is-desktop .input,
+html.is-desktop textarea,
+html.is-desktop select {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--d-line-2);
+  border-radius: 10px;
+  background: var(--d-surface);
+  color: var(--d-text);
+  font-size: 13.5px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+html.is-desktop textarea {
+  padding: 10px 12px;
+}
+
+html.is-desktop .input::placeholder,
+html.is-desktop textarea::placeholder {
+  color: var(--d-muted);
+}
+
+html.is-desktop .input:hover:not(:disabled),
+html.is-desktop textarea:hover:not(:disabled),
+html.is-desktop select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--d-primary) 26%, var(--d-line-2));
+  background: var(--d-surface);
+}
+
+html.is-desktop .input:focus,
+html.is-desktop textarea:focus,
+html.is-desktop select:focus {
+  outline: none;
+  border-color: var(--d-primary);
+  background: var(--d-surface);
+  box-shadow: 0 0 0 3px var(--d-primary-soft);
+}
+
+html.is-desktop .input:disabled,
+html.is-desktop textarea:disabled,
+html.is-desktop select:disabled {
+  background: var(--d-surface-2);
+  color: var(--d-muted);
+  opacity: 0.72;
+}
+
+html.is-desktop .seg {
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--d-line-2);
+  border-radius: 10px;
+  background: var(--d-surface-2);
+}
+
+html.is-desktop .seg-item {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--d-text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+html.is-desktop .seg-item:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--d-surface) 62%, transparent);
+  color: var(--d-text);
+}
+
+html.is-desktop .seg-item.is-active {
+  background: var(--d-surface);
+  color: var(--d-primary);
+  box-shadow: var(--d-shadow-xs);
+}
+
+html.is-desktop .seg-wrap {
+  gap: 6px;
+  border: 0;
+  background: transparent;
+}
+
+html.is-desktop .seg-wrap .seg-item,
+html.is-desktop .seg-wrap .seg-item:last-child {
+  min-height: 34px;
+  border: 1px solid var(--d-line-2);
+  border-radius: 9px;
+  background: var(--d-surface);
+}
+
+html.is-desktop .seg-wrap .seg-item:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--d-primary) 30%, var(--d-line-2));
+  background: var(--d-primary-soft);
+}
+
+html.is-desktop .seg-wrap .seg-item.is-active {
+  border-color: var(--d-primary);
+  background: var(--d-primary);
+  color: var(--primary-fg);
+}
+
+html.is-desktop .chip {
+  border: 1px solid var(--d-line);
+  border-radius: 9px;
+  background: var(--d-surface);
+  color: var(--d-text-2);
+  font-size: 12.5px;
+}
+
+html.is-desktop .chip:hover {
+  border-color: var(--d-line-2);
+  background: var(--d-surface-2);
+  color: var(--d-text);
+}
+
+html.is-desktop .chip.is-active {
+  border-color: var(--d-primary);
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .tag {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+html.is-desktop .tag-ghost {
+  border-color: var(--d-line);
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .note {
+  padding: 10px 12px;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+html.is-desktop .note svg {
+  color: var(--d-primary);
+}
+
+html.is-desktop .note-warn {
+  border-color: color-mix(in srgb, var(--d-accent) 35%, var(--d-line));
+  background: var(--d-accent-soft);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .note-warn svg {
+  color: var(--d-accent);
+}
+
+html.is-desktop .note-ok {
+  border-color: color-mix(in srgb, var(--d-secondary) 30%, var(--d-line));
+  background: var(--d-secondary-soft);
+}
+
+html.is-desktop .note-ok svg {
+  color: var(--d-secondary);
+}
+
+html.is-desktop .field-label,
+html.is-desktop .field-label label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--d-text-2);
+}
+
+html.is-desktop .field-hint {
+  color: var(--d-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+html.is-desktop .color-field {
+  border: 1px solid var(--d-line-2);
+  border-radius: 10px;
+  background: var(--d-surface);
+}
+
+html.is-desktop .range::-webkit-slider-runnable-track {
+  background: var(--d-line-2);
+}
+
+html.is-desktop .range::-webkit-slider-thumb {
+  border-color: var(--d-primary);
+  background: var(--d-surface);
+  box-shadow: 0 1px 3px rgba(24, 34, 52, 0.18);
+}
+
+html.is-desktop .check-box {
+  border-radius: 6px;
+  border-color: var(--d-line-2);
+  background: var(--d-surface);
+}
+
+html.is-desktop input:checked + .check-box {
+  border-color: var(--d-primary);
+  background: var(--d-primary);
+  color: var(--primary-fg);
+}
+
+/* ---- 顶栏通知条 ---- */
+html.is-desktop .desktop-notice {
+  min-height: 50px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: #1c2942;
+  color: #eef3fb;
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop .desktop-notice-dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--d-accent);
+}
+
+html.is-desktop .desktop-notice.is-update .desktop-notice-dot {
+  background: var(--d-secondary);
+}
+
+html.is-desktop .desktop-notice-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: rgba(238, 243, 251, 0.86);
+}
+
+html.is-desktop .desktop-notice-text strong {
+  color: #ffffff;
+}
+
+html.is-desktop .desktop-notice.is-update .desktop-notice-text strong {
+  color: var(--d-secondary);
+}
+
+html.is-desktop .desktop-notice-action {
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html.is-desktop .desktop-notice-action:hover,
+html.is-desktop .desktop-notice-action:focus-visible {
+  border-color: var(--d-primary);
+  background: var(--d-primary);
+  color: var(--primary-fg);
+}
+
+html.is-desktop.is-marquee-light .desktop-notice {
+  border-color: var(--d-line);
+  background: var(--d-surface);
+  color: var(--d-text);
+}
+
+html.is-desktop.is-marquee-light .desktop-notice-text {
+  color: var(--d-text-2);
+}
+
+html.is-desktop.is-marquee-light .desktop-notice-text strong {
+  color: var(--d-text);
+}
+
+html.is-desktop.is-marquee-light .desktop-notice-action {
+  border-color: var(--d-line-2);
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+/* ---- 首页卡片系统 ---- */
+html.is-desktop .bench {
+  gap: 16px;
+  grid-template-areas:
+    'drop drop drop drop drop mq mq mq mq mq mq mq'
+    'drop drop drop drop drop comp comp comp comp ai ai ai'
+    'size size size edit edit edit edit edit fmt fmt fmt fmt'
+    'color color color docs docs docs local local local local local local'
+    'retouch retouch retouch retouch retouch retouch retouch retouch retouch retouch retouch retouch';
+}
+
+html.is-desktop .bench-card {
+  gap: 12px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--d-line);
+  border-radius: 16px;
+  background: var(--d-surface);
+  background-image: none;
+  color: var(--d-text);
+  box-shadow: var(--d-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+html.is-desktop[data-theme='glass'] .bench-card,
+html.is-desktop[data-theme='glass'] .desktop-notice,
+html.is-desktop[data-theme='glass'] .about-update,
+html.is-desktop[data-theme='glass'] .about-list {
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+html.is-desktop[data-theme='neumorphism'] .bench-card,
+html.is-desktop[data-theme='neumorphism'] .desktop-notice,
+html.is-desktop[data-theme='neumorphism'] .about-update,
+html.is-desktop[data-theme='neumorphism'] .about-list {
+  border-color: var(--d-line);
+}
+
+html.is-desktop .bench-card::before,
+html.is-desktop .bench-card::after {
+  display: none !important;
+}
+
+html.is-desktop .bench-card:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 26%, var(--d-line));
+  box-shadow: var(--d-shadow);
+  transform: translateY(-2px);
+}
+
+html.is-desktop[data-theme='neumorphism'] .bench-card:hover {
+  border-color: var(--d-line);
+}
+
+html.is-desktop .bench-meta {
+  display: none !important;
+}
+
+html.is-desktop .bench-dropzone .dropzone-hint {
+  display: none !important;
+}
+
+html.is-desktop .bench-title {
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--d-text);
+}
+
+html.is-desktop .bench-go {
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .bench-card:hover .bench-go,
+html.is-desktop .bench-go:hover,
+html.is-desktop .bench-go:focus-visible {
+  border-color: var(--d-primary);
+  background: var(--d-primary);
+  color: var(--primary-fg);
+}
+
+html.is-desktop .dropzone,
+html.is-desktop .bench-dropzone,
+html.is-desktop .stage-empty .dropzone {
+  border: 1px dashed var(--d-line-2) !important;
+  border-radius: 14px;
+  background-color: var(--d-surface-2);
+  background-image: none !important;
+  box-shadow: none;
+}
+
+html.is-desktop .dropzone:hover,
+html.is-desktop .dropzone.is-drag,
+html.is-desktop .bench-dropzone:hover,
+html.is-desktop .bench-dropzone.is-drag,
+html.is-desktop .stage-empty .dropzone:hover,
+html.is-desktop .stage-empty .dropzone.is-drag {
+  border-color: var(--d-primary) !important;
+  background-color: var(--d-primary-soft);
+}
+
+html.is-desktop .dropzone-corners {
+  display: none !important;
+}
+
+html.is-desktop .dropzone-icon,
+html.is-desktop .bench-dropzone .dropzone-icon,
+html.is-desktop .stage-empty .dropzone .dropzone-icon {
+  width: 46px !important;
+  height: 46px !important;
+  border: 1px solid var(--d-line) !important;
+  border-radius: 12px !important;
+  background: var(--d-surface) !important;
+  color: var(--d-primary) !important;
+  box-shadow: var(--d-shadow-xs) !important;
+}
+
+html.is-desktop .bench-dropzone:hover .dropzone-icon,
+html.is-desktop .stage-empty .dropzone:hover .dropzone-icon {
+  background: var(--d-surface) !important;
+  color: var(--d-primary) !important;
+  box-shadow: var(--d-shadow-sm) !important;
+  transform: translateY(-2px) !important;
+}
+
+html.is-desktop .dropzone-title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--d-text);
+}
+
+html.is-desktop .dropzone-hint {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--d-muted);
+}
+
+html.is-desktop .bench-rows {
+  gap: 0;
+}
+
+html.is-desktop .bench-row {
+  gap: 10px;
+  padding: 8px 6px;
+  margin: 0 -6px;
+  border-top: 1px solid var(--d-line);
+  border-radius: 8px;
+  color: var(--d-text);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+html.is-desktop .bench-rows .bench-row:first-child {
+  border-top: 0;
+}
+
+html.is-desktop .bench-row:hover {
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .bench-row-ico {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--d-line);
+  border-radius: 8px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .bench-row:hover .bench-row-ico {
+  border-color: transparent;
+  background: var(--d-surface);
+  color: var(--d-primary);
+}
+
+html.is-desktop .bench-row-meta {
+  display: none !important;
+}
+
+html.is-desktop .bench-row > svg:last-child {
+  margin-left: auto;
+  color: var(--d-muted);
+}
+
+html.is-desktop .bench-row:hover > svg:last-child {
+  color: var(--d-primary);
+}
+
+html.is-desktop .bench-swatches {
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--d-line);
+  border-radius: 9px;
+}
+
+html.is-desktop .bench-chips {
+  gap: 8px;
+}
+
+html.is-desktop .bench-chip {
+  padding: 8px 11px;
+  border: 1px solid var(--d-line);
+  border-radius: 9px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+  font-size: 12.5px;
+  font-weight: 550;
+}
+
+html.is-desktop .bench-chip svg {
+  color: var(--d-primary);
+}
+
+html.is-desktop .bench-chip:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 30%, var(--d-line));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+  transform: none;
+}
+
+/* 编辑与美化小磁贴：统一为轻量圆角工具格 */
+html.is-desktop .bench-tiles {
+  gap: 10px;
+}
+
+html.is-desktop .bench-tile,
+html.is-desktop .bench-tile:nth-child(n) {
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 106px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--d-line) !important;
+  border-radius: 12px !important;
+  background-color: var(--d-surface-2) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--d-text) !important;
+}
+
+html.is-desktop .bench-tile::before,
+html.is-desktop .bench-tile::after,
+html.is-desktop .bench-tile-grid {
+  display: none !important;
+}
+
+html.is-desktop .bench-tile:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 34%, var(--d-line)) !important;
+  background-color: var(--d-surface) !important;
+  box-shadow: var(--d-shadow-sm) !important;
+  transform: translateY(-1px);
+}
+
+html.is-desktop .bench-tile-ico,
+html.is-desktop .tile-ink .bench-tile-ico,
+html.is-desktop .tile-violet .bench-tile-ico,
+html.is-desktop .tile-cyan .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile:nth-child(n) .bench-tile-ico {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: var(--d-primary-soft) !important;
+  color: var(--d-primary) !important;
+  box-shadow: none !important;
+}
+
+html.is-desktop .bench-tile:nth-child(3n + 2) .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile:nth-child(3n + 2) .bench-tile-ico {
+  background: var(--d-secondary-soft) !important;
+  color: var(--d-secondary) !important;
+}
+
+html.is-desktop .bench-tile:nth-child(3n) .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile:nth-child(3n) .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile:nth-child(3n + 3) .bench-tile-ico {
+  background: var(--d-accent-soft) !important;
+  color: var(--d-accent) !important;
+}
+
+html.is-desktop .bench-tile:hover .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile:hover .bench-tile-ico,
+html.is-desktop[data-theme] .bench-tile:nth-child(n):hover .bench-tile-ico {
+  transform: none !important;
+  background: var(--d-surface) !important;
+  border-color: var(--d-line) !important;
+  box-shadow: none !important;
+}
+
+html.is-desktop .bench-tile-name {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--d-text);
+}
+
+/* 09 / LOCAL：模型管理与统计统一为 Clean 卡片；覆盖玻璃主题旧的深色悬停背景 */
+html.is-desktop .bench-card.b-local,
+html.is-desktop .bench-card.b-local:hover,
+html.is-desktop[data-theme] .bench-card.b-local,
+html.is-desktop[data-theme] .bench-card.b-local:hover {
+  border-color: var(--d-line) !important;
+  background: var(--d-surface) !important;
+  color: var(--d-text) !important;
+  box-shadow: var(--d-shadow-sm) !important;
+  transform: none !important;
+}
+
+html.is-desktop .bench-card.b-local::before,
+html.is-desktop .bench-card.b-local::after {
+  display: none !important;
+}
+
+html.is-desktop .bench-card.b-local {
+  cursor: pointer;
+}
+
+html.is-desktop .desktop-models {
+  gap: 10px;
+  padding: 16px 20px;
+  border-color: var(--d-line);
+  background: var(--d-surface);
+  color: var(--d-text);
+  cursor: default;
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop .desktop-models:hover {
+  transform: none;
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop[data-theme='neumorphism'] .desktop-models:hover {
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop .desktop-models-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--d-primary);
+}
+
+html.is-desktop .desktop-models-head {
+  gap: 9px;
+}
+
+html.is-desktop .desktop-models-head h2 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--d-text);
+}
+
+html.is-desktop .desktop-models-ready {
+  padding: 2px 9px;
+  border: 1px solid var(--d-line);
+  border-radius: 999px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html.is-desktop .desktop-models-refresh {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--d-line);
+  border-radius: 9px;
+  background: var(--d-surface);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .desktop-models-refresh:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 30%, var(--d-line));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .desktop-models-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  overflow: visible;
+}
+
+html.is-desktop .desktop-model-row {
+  gap: 9px;
+  padding: 10px 0;
+  border-top: 1px solid var(--d-line);
+}
+
+html.is-desktop .desktop-model-row:nth-child(-n + 2) {
+  border-top: 0;
+}
+
+html.is-desktop .desktop-model-dot.is-builtin {
+  background: var(--d-primary);
+}
+
+html.is-desktop .desktop-model-dot.is-installed {
+  background: var(--d-secondary);
+}
+
+html.is-desktop .desktop-model-dot.is-cached {
+  background: var(--d-accent);
+}
+
+html.is-desktop .desktop-model-info b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--d-text);
+}
+
+html.is-desktop .desktop-model-info span {
+  display: none !important;
+}
+
+html.is-desktop .desktop-model-size {
+  font-size: 10.5px;
+  color: var(--d-muted);
+}
+
+html.is-desktop .desktop-model-state {
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+html.is-desktop .desktop-model-state.is-builtin {
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .desktop-model-state.is-installed {
+  background: var(--d-secondary-soft);
+  color: var(--d-secondary);
+}
+
+html.is-desktop .desktop-model-state.is-cached {
+  background: var(--d-accent-soft);
+  color: var(--d-accent);
+}
+
+html.is-desktop .desktop-model-state.is-missing {
+  color: var(--d-muted);
+}
+
+html.is-desktop .desktop-models-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--d-line);
+}
+
+html.is-desktop .desktop-models-link,
+html.is-desktop .desktop-models-clear {
+  border-radius: 8px;
+  color: var(--d-text-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+html.is-desktop .desktop-models-link {
+  padding: 4px 2px;
+  color: var(--d-primary);
+}
+
+html.is-desktop .desktop-models-link:hover {
+  color: var(--d-primary-hover);
+}
+
+html.is-desktop .desktop-models-clear {
+  padding: 5px 10px;
+  border: 1px solid var(--d-line-2);
+  background: var(--d-surface);
+}
+
+html.is-desktop .desktop-models-clear:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--d-primary) 30%, var(--d-line-2));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .b-local .bench-meta {
+  color: var(--d-muted);
+}
+
+html.is-desktop .bench-dark-stats {
+  gap: 8px;
+  padding: 2px 0;
+}
+
+html.is-desktop .bench-dark-num {
+  font-family: var(--font-body);
+  font-size: clamp(30px, 2.9vw, 40px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  color: var(--d-text);
+}
+
+html.is-desktop .c-violet {
+  color: var(--d-primary);
+}
+
+html.is-desktop .c-cyan {
+  color: var(--d-secondary);
+}
+
+html.is-desktop .c-sun {
+  color: var(--d-accent);
+}
+
+html.is-desktop .bench-dark-stat b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--d-text-2);
+}
+
+html.is-desktop .bench-dark-stat em {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--d-muted);
+}
+
+html.is-desktop .bench-dark-line {
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--d-text);
+}
+
+html.is-desktop .bench-dark-line mark {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .bench-dark-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--d-line);
+  color: var(--d-muted);
+}
+
+html.is-desktop .bench-go.is-light,
+html.is-desktop .b-local:hover .bench-go.is-light {
+  border-color: transparent;
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .b-local:hover .bench-go.is-light {
+  border-color: var(--d-primary);
+  background: var(--d-primary);
+  color: var(--primary-fg);
+}
+
+/* ---- 工具页 ---- */
+html.is-desktop .tool-page {
+  gap: 18px;
+}
+
+html.is-desktop .tool-head {
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--d-line);
+}
+
+html.is-desktop .tool-head-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+html.is-desktop .tool-home-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  background: var(--d-surface);
+  color: var(--d-text-2);
+  box-shadow: var(--d-shadow-xs);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+html.is-desktop .tool-home-btn:hover {
+  border-color: color-mix(in srgb, var(--d-primary) 32%, var(--d-line));
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .tool-kicker {
+  display: none !important;
+}
+
+html.is-desktop .tool-head h1 {
+  margin-bottom: 6px;
+  font-family: var(--font-body);
+  font-size: clamp(25px, 2.4vw, 31px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--d-text);
+}
+
+html.is-desktop .tool-desc {
+  max-width: 72ch;
+  color: var(--d-text-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+html.is-desktop .tool-badges {
+  gap: 8px;
+}
+
+html.is-desktop .tool-badges .tag {
+  border-color: var(--d-line);
+  background: var(--d-surface);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .tool-badges .tag:first-child {
+  border-color: transparent;
+  background: var(--d-secondary-soft);
+  color: var(--d-secondary);
+}
+
+html.is-desktop .tool-live-toggle {
+  border: 1px solid var(--d-line);
+  border-radius: 999px;
+  background: var(--d-surface);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .tool-live-toggle.is-on {
+  border-color: transparent;
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+}
+
+html.is-desktop .tool-live-toggle.is-unavailable,
+html.is-desktop .tool-live-toggle.is-unavailable:disabled {
+  border-color: var(--d-line);
+  background: var(--d-surface-2);
+  color: var(--d-muted);
+}
+
+html.is-desktop .tool-live-toggle .live-dot {
+  background: var(--d-muted);
+}
+
+html.is-desktop .tool-live-toggle.is-on .live-dot {
+  background: var(--d-secondary);
+}
+
+html.is-desktop .tool-layout {
+  grid-template-columns: 296px minmax(0, 1fr) 304px;
+  gap: 16px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html.is-desktop .tool-col,
+html.is-desktop .tool-col.panel {
+  border: 1px solid var(--d-line);
+  border-radius: 16px;
+  background: var(--d-surface);
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop .tool-col-params {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+html.is-desktop .tool-col-stage {
+  gap: 14px;
+  padding: 18px;
+}
+
+html.is-desktop .params-section {
+  padding: 16px;
+  border-bottom: 1px solid var(--d-line);
+}
+
+html.is-desktop .params-title {
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--d-text-2);
+}
+
+html.is-desktop .params-title::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--d-primary);
+}
+
+html.is-desktop .params-body {
+  gap: 13px;
+}
+
+html.is-desktop .stage-frame {
+  border: 1px solid var(--d-line);
+  border-radius: 12px;
+  background: var(--d-surface-2);
+}
+
+html.is-desktop .stage-info {
+  padding: 13px 14px;
+  border: 1px solid var(--d-line);
+  border-radius: 12px;
+  background: var(--d-surface-2);
+}
+
+html.is-desktop .queue {
+  gap: 12px;
+  padding: 16px 14px;
+}
+
+html.is-desktop .queue-title .mono {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--d-text);
+}
+
+html.is-desktop .queue-count {
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--d-primary-soft);
+  color: var(--d-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html.is-desktop .queue-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 108px;
+  padding: 16px;
+  border: 1px dashed var(--d-line-2);
+  border-radius: 12px;
+  background: var(--d-surface-2);
+  color: var(--d-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+html.is-desktop .queue-batch-toggle {
+  padding: 8px 10px;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .queue-batch-toggle:hover {
+  border-color: var(--d-line-2);
+  background: var(--d-surface);
+}
+
+html.is-desktop .queue-list {
+  gap: 6px;
+  border: 0;
+  background: transparent;
+}
+
+html.is-desktop .queue-item {
+  overflow: hidden;
+  border: 1px solid var(--d-line);
+  border-radius: 10px;
+  background: var(--d-surface);
+}
+
+html.is-desktop .queue-item:hover {
+  border-color: var(--d-line-2);
+  background: var(--d-surface-2);
+}
+
+html.is-desktop .queue-item.is-active {
+  border-color: color-mix(in srgb, var(--d-primary) 32%, var(--d-line));
+  background: var(--d-primary-soft);
+}
+
+html.is-desktop .queue-item.is-active::before {
+  width: 3px;
+  background: var(--d-primary);
+}
+
+html.is-desktop .queue-foot {
+  border-top: 1px solid var(--d-line);
+  padding-top: 12px;
+}
+
+/* ---- 关于 / 开源许可页面 ---- */
+html.is-desktop .about-page {
+  gap: 24px;
+}
+
+html.is-desktop .about-title {
+  font-family: var(--font-body);
+  font-size: clamp(25px, 2.4vw, 31px);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+html.is-desktop .about-section-head {
+  align-items: center;
+  gap: 10px;
+}
+
+html.is-desktop .about-section-head .mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--d-primary) 12%, var(--d-surface));
+  color: var(--d-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+html.is-desktop .about-section-head h2 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--d-text);
+}
+
+html.is-desktop .about-section-head p {
+  display: none !important;
+}
+
+html.is-desktop .about-list {
+  overflow: hidden;
+  border: 1px solid var(--d-line);
+  border-radius: 14px;
+  background: var(--d-surface);
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop .about-item {
+  padding: 14px 16px;
+  border-top-color: var(--d-line);
+}
+
+html.is-desktop .about-item:hover {
+  background: var(--d-surface-2);
+}
+
+html.is-desktop .about-item-name {
+  color: var(--d-text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+html.is-desktop .about-item-use {
+  color: var(--d-muted);
+  font-size: 12px;
+}
+
+html.is-desktop .about-lic {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+html.is-desktop .about-update {
+  padding: 18px;
+  border: 1px solid var(--d-line);
+  border-radius: 16px;
+  background: var(--d-surface);
+  box-shadow: var(--d-shadow-sm);
+}
+
+html.is-desktop .about-update-head {
+  margin-bottom: 12px;
+}
+
+html.is-desktop .about-update-current,
+html.is-desktop .about-update-platform {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+html.is-desktop .about-update-current {
+  color: var(--d-text-2);
+}
+
+html.is-desktop .about-update-platform {
+  padding: 3px 9px;
+  border: 1px solid var(--d-line);
+  border-radius: 999px;
+  background: var(--d-surface-2);
+  color: var(--d-text-2);
+}
+
+html.is-desktop .about-update-label {
+  color: var(--d-text-2);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html.is-desktop .about-update-hint {
+  display: none !important;
+}
+
+html.is-desktop .about-update-result {
+  border-radius: 12px;
+}
+
+html.is-desktop .about-update-result.is-latest {
+  border-color: color-mix(in srgb, var(--d-secondary) 30%, var(--d-line));
+  background: var(--d-secondary-soft);
+}
+
+html.is-desktop .about-update-result.is-found {
+  border-color: color-mix(in srgb, var(--d-primary) 28%, var(--d-line));
+  background: var(--d-primary-soft);
+}
+
+html.is-desktop .about-update-result.is-error {
+  border-color: color-mix(in srgb, var(--d-danger) 30%, var(--d-line));
+  background: color-mix(in srgb, var(--d-danger) 8%, var(--d-surface));
+}
+
+html.is-desktop .about-update-source {
+  color: var(--d-muted);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+html.is-desktop .about-desktop-foot {
+  padding: 16px 0 0;
+  border-top: 1px solid var(--d-line);
+}
+
+html.is-desktop .about-desktop-foot-top .mono,
+html.is-desktop .about-desktop-foot-oss {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--d-muted);
+}
+
+html.is-desktop .about-desktop-foot-link {
+  color: var(--d-text-2);
+}
+
+html.is-desktop .about-desktop-foot-link:hover,
+html.is-desktop .about-desktop-foot-link.is-current {
+  color: var(--d-primary);
+}
+
+html.is-desktop .about-note {
+  color: var(--d-muted);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  letter-spacing: 0;
+}

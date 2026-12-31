@@ -947,9 +947,15 @@ async function runSmoke(win, origin) {
   await capture('desktop-about.png');
   sendMenuAction('home');
   await new Promise((resolve) => setTimeout(resolve, 500));
+  // 隐藏窗口下 CSS 过渡可能被 Chromium 节流，主题断言前关闭过渡保证读取到最终样式
+  await win.webContents.insertCSS('*, *::before, *::after { transition: none !important; animation: none !important; }');
   // 验证原生菜单动作能驱动渲染层主题切换并回报状态
+  sendMenuAction('theme:light');
+  await new Promise((resolve) => setTimeout(resolve, 320));
+  await capture('desktop-home-light.png');
   sendMenuAction('theme:dark');
   await new Promise((resolve) => setTimeout(resolve, 320));
+  await capture('desktop-home-dark.png');
   const themeAfterMenu = await win.webContents.executeJavaScript(`document.documentElement.dataset.theme || ''`);
   // 拟态：浅冷灰蓝浮雕，左上亮光 + 右下柔影
   sendMenuAction('theme:neumorphism');
@@ -968,6 +974,7 @@ async function runSmoke(win, origin) {
       cardBg: cardStyle ? cardStyle.backgroundColor : '',
       cardShadow: cardStyle ? cardStyle.boxShadow : '',
       bodyBg: getComputedStyle(document.body).backgroundImage,
+      bodyBgColor: getComputedStyle(document.body).backgroundColor,
       ambient: Boolean(document.querySelector('.glass-ambient')),
       saved: localStorage.getItem('oradraw.theme') || '',
     };
@@ -1131,14 +1138,16 @@ async function runSmoke(win, origin) {
     info.themeAfterMenu === 'dark' &&
     info.themeNeumorphism &&
     info.themeNeumorphism.theme === 'neumorphism' &&
-    info.themeNeumorphism.primary === '#2b4470' &&
-    info.themeNeumorphism.purple === '#5146c4' &&
+    info.themeNeumorphism.primary === '#3563e9' &&
+    info.themeNeumorphism.purple === '#3563e9' &&
     info.themeNeumorphism.muted === '#65748b' &&
-    info.themeNeumorphism.radius === '22px' &&
-    info.themeNeumorphism.cardBg === 'rgb(233, 238, 245)' &&
+    info.themeNeumorphism.radius === '16px' &&
+    info.themeNeumorphism.cardBg === 'rgb(237, 242, 248)' &&
+    info.themeNeumorphism.cardShadow.includes('rgba(163, 177, 198') &&
     info.themeNeumorphism.cardShadow.includes('inset') === false &&
     info.themeNeumorphism.cardShadow !== 'none' &&
-    info.themeNeumorphism.bodyBg.includes('radial-gradient') &&
+    info.themeNeumorphism.bodyBg === 'none' &&
+    info.themeNeumorphism.bodyBgColor === 'rgb(232, 238, 246)' &&
     !info.themeNeumorphism.ambient &&
     info.themeNeumorphism.saved === 'neumorphism' &&
     info.themeRestored === 'glass' &&
