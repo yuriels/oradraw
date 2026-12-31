@@ -1,6 +1,6 @@
 {
   "feedUrl": "",
-  "latest": "0.29.1",
-  "announcement": "AI 智能抠图新增 ORMBg 通用主体模型（默认，适合商品、动物、物体），保留 MODNet 人像模式；网页版关于页新增更新检测。",
+  "latest": "0.29.2",
+  "announcement": "桌面端全新 Oradraw Clean 统一视觉：移除网页导航栏，精简多余辅助标签与说明文字，修复本地模型管理卡片悬停变黑问题；桌面端与网页版同步更新。",
   "url": "https://github.com/yuriels/oradraw/releases/latest"
 }

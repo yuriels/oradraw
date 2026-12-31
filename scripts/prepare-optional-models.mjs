@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const modelsDir = resolve(root, 'apps/web/public/models/optional');
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || '';
 const HF = process.env.HF_ENDPOINT || 'https://huggingface.co';
-const PACK_VERSION = '0.29.1';
+const PACK_VERSION = '0.29.2';
 
 // 许可：Real-ESRGAN（BSD-3-Clause）、LaMa（Apache-2.0）、DDColor（Apache-2.0），详见 THIRD_PARTY_NOTICES.md
 const MODELS = [

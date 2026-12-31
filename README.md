@@ -98,8 +98,8 @@ npm run desktop:build   # 构建 Web 后打 Windows 桌面版（NSIS 安装包 +
 - **本地静态服务**：主进程在 `127.0.0.1:47821` 托管构建产物（端口被占用时自动回退随机端口）；固定端口让主题、参数记忆、批处理设置与 AI 缓存跨启动保留。
 - **原生保存**：`downloadBlob` 检测到桌面桥接后，通过 IPC 弹出系统「另存为」对话框并写入文件，替代浏览器下载；取消保存不会报错。
 - **无 Service Worker**：桌面端由本地服务直接提供资源，跳过 Service Worker 注册，升级应用即可获得新版本；`window.open` 外链交给系统浏览器，许可证文本在应用内新窗口打开。
-- **构建产物**：`release/desktop/Oradraw-0.29.1-Setup.exe`（NSIS 安装版，约 158 MB，可选安装目录、创建桌面与开始菜单快捷方式）与 `release/desktop/Oradraw-0.29.1-Portable.exe`（便携版，约 146 MB；若旧版正在运行导致文件被占用，新版依次输出为 `Oradraw-0.29.1-Portable-new.exe` / `-new2.exe` / `-new3.exe` 等）。
-- **可选模型包**：安装包不内置 332 MB 的可选模型；需要 AI 模型模式时，把 `oradraw-models-0.29.1.zip` 解压到安装目录的 `resources\web\`（生成 `resources\web\models\optional\`）即可，便携版由于运行时解压到临时目录，仅建议使用简易版功能。
+- **构建产物**：`release/desktop/Oradraw-0.29.2-Setup.exe`（NSIS 安装版，约 158 MB，可选安装目录、创建桌面与开始菜单快捷方式）与 `release/desktop/Oradraw-0.29.2-Portable.exe`（便携版，约 146 MB；若旧版正在运行导致文件被占用，新版依次输出为 `Oradraw-0.29.2-Portable-new.exe` / `-new2.exe` / `-new3.exe` 等）。
+- **可选模型包**：安装包不内置 332 MB 的可选模型；需要 AI 模型模式时，把 `oradraw-models-0.29.2.zip` 解压到安装目录的 `resources\web\`（生成 `resources\web\models\optional\`）即可，便携版由于运行时解压到临时目录，仅建议使用简易版功能。
 - 桌面版安装包未做代码签名，Windows 可能显示 SmartScreen 提示；可选「更多信息 → 仍要运行」。
 - 当前仅提供 Windows x64 构建；macOS / Linux 可在对应系统执行同一套 Electron 工程，或后续迁移到 Tauri 2。
 

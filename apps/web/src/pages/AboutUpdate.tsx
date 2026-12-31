@@ -35,7 +35,7 @@ const ERROR_KEYS: Record<string, I18nKey> = {
   http: 'aboutApp.errHttp',
 };
 
-const APP_VERSION_FALLBACK = '0.29.1';
+const APP_VERSION_FALLBACK = '0.29.2';
 // 关于页只展示代表项目，完整列表见「开源许可」页面（License.tsx）
 const OSS_PROJECTS = ['jSquash', 'pica', 'Cropper.js', 'fflate', 'Tesseract.js', 'pdf-lib', 'Transformers.js', 'ONNX Runtime'];
 

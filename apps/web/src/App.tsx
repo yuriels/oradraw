@@ -517,7 +517,7 @@ export default function App() {
         {desktop ? null : (
           <footer className="app-footer">
             <div className="app-footer-left">
-              <span className="mono">ORADRAW · v0.29.1 · {t('common.localBadge')}</span>
+              <span className="mono">ORADRAW · v0.29.2 · {t('common.localBadge')}</span>
               <a
                 className="mono app-footer-link"
                 href="#/about"

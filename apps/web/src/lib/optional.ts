@@ -69,7 +69,7 @@ export const OPTIONAL_MODELS: OptionalModelDef[] = [
   },
 ];
 
-export const MODEL_PACK_FILE = 'oradraw-models-0.29.1.zip';
+export const MODEL_PACK_FILE = 'oradraw-models-0.29.2.zip';
 export const OPTIONAL_MANIFEST_URL = `${BASE}models/optional/manifest.json`;
 
 export interface ManifestFile {
