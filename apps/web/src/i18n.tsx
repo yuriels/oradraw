@@ -29,8 +29,8 @@ const zh = {
   'nav.category.retouch': '修图美化',
   'nav.footer': '图片处理在浏览器内完成，无需注册或登录。',
   'nav.footerDesktop': '图片处理在本机完成，无需联网或登录。',
-  'nav.version': 'Web / PWA · v0.29.2',
-  'nav.versionDesktop': '桌面版 · v0.29.2',
+  'nav.version': 'Web / PWA · v0.29.3',
+  'nav.versionDesktop': '桌面版 · v0.29.3',
   'nav.oss': '开源致谢',
   'nav.license': '开源许可',
   'nav.about': '关于',
@@ -1048,8 +1048,8 @@ const zh = {
   'inpaint.modelHint': 'AI 模型版使用本站 /models/optional/ 中的 LaMa 模型（约 198 MB，需先安装可选模型包 {file}），适合大物体、路人和整块文字水印；首次使用需要加载模型，速度取决于设备。',
   'inpaint.simpleNote': '简易版：小面积瑕疵会用周围纹理或颜色补全，大物体建议缩小笔刷分几次处理；结果受背景复杂度影响。',
 
-  'optional.missing': '可选模型包未安装：请把 oradraw-models-0.29.2.zip 解压到站点根目录（models/optional/），或切换回简易版。',
-  'optional.corrupt': '可选模型文件不完整或已损坏：请重新解压 oradraw-models-0.29.2.zip 到站点根目录（models/optional/），或切换回简易版。',
+  'optional.missing': '可选模型包未安装：请把 oradraw-models-0.29.3.zip 解压到站点根目录（models/optional/），或切换回简易版。',
+  'optional.corrupt': '可选模型文件不完整或已损坏：请重新解压 oradraw-models-0.29.3.zip 到站点根目录（models/optional/），或切换回简易版。',
 
   'clarity.scale': '放大倍率',
   'clarity.sharpen': '锐化强度',
@@ -1437,8 +1437,8 @@ const en: Record<I18nKey, string> = {
   'nav.category.retouch': 'Retouch',
   'nav.footer': 'Image processing runs in your browser; no account or sign-in is required.',
   'nav.footerDesktop': 'Image processing runs on this device; no network or sign-in is required.',
-  'nav.version': 'Web / PWA · v0.29.2',
-  'nav.versionDesktop': 'Desktop · v0.29.2',
+  'nav.version': 'Web / PWA · v0.29.3',
+  'nav.versionDesktop': 'Desktop · v0.29.3',
   'nav.oss': 'Open-source credits',
   'nav.license': 'Licenses',
   'nav.about': 'About',
@@ -2457,8 +2457,8 @@ const en: Record<I18nKey, string> = {
   'inpaint.modelHint': 'AI model uses the LaMa model in /models/optional/ (~198 MB; requires installing the optional model pack {file}) — great for larger objects, passers-by and text watermarks. First use loads the model; speed depends on your device.',
   'inpaint.simpleNote': 'Simple mode: small blemishes are filled with nearby texture or color. For larger objects use a smaller brush in several passes; results depend on background complexity.',
 
-  'optional.missing': 'Optional model pack is not installed: unzip oradraw-models-0.29.2.zip into the site root (models/optional/), or switch back to Simple.',
-  'optional.corrupt': 'Optional model files are incomplete or corrupted: re-extract oradraw-models-0.29.2.zip into the site root (models/optional/), or switch back to Simple.',
+  'optional.missing': 'Optional model pack is not installed: unzip oradraw-models-0.29.3.zip into the site root (models/optional/), or switch back to Simple.',
+  'optional.corrupt': 'Optional model files are incomplete or corrupted: re-extract oradraw-models-0.29.3.zip into the site root (models/optional/), or switch back to Simple.',
 
   'clarity.scale': 'Scale',
   'clarity.sharpen': 'Sharpen',

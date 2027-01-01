@@ -1,6 +1,6 @@
 {
   "feedUrl": "",
-  "latest": "0.29.2",
-  "announcement": "桌面端全新 Oradraw Clean 统一视觉：移除网页导航栏，精简多余辅助标签与说明文字，修复本地模型管理卡片悬停变黑问题；桌面端与网页版同步更新。",
+  "latest": "0.29.3",
+  "announcement": "全新 Oradraw 应用图标：网页端、PWA、浏览器 favicon 与桌面端图标全面更新，并同步完善 Oradraw Clean 桌面界面。",
   "url": "https://github.com/yuriels/oradraw/releases/latest"
 }

@@ -74,12 +74,15 @@ const DuplicatePage = lazy(() => import('./pages/Duplicate'));
 
 function BrandMark({ size = 36 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect width="64" height="64" fill="var(--primary)" />
-      <path d="M12 20V12h8M44 12h8v8M52 44v8h-8M20 52h-8v-8" fill="none" stroke="var(--primary-fg)" strokeWidth="3" />
-      <rect x="20" y="20" width="24" height="24" fill="none" stroke="var(--primary-fg)" strokeWidth="3" />
-      <rect x="26" y="26" width="12" height="12" fill="var(--yellow)" />
-    </svg>
+    <img
+      className="brand-mark"
+      src="/icons/icon-128.png"
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+    />
   );
 }
 
@@ -517,7 +520,7 @@ export default function App() {
         {desktop ? null : (
           <footer className="app-footer">
             <div className="app-footer-left">
-              <span className="mono">ORADRAW · v0.29.2 · {t('common.localBadge')}</span>
+              <span className="mono">ORADRAW · v0.29.3 · {t('common.localBadge')}</span>
               <a
                 className="mono app-footer-link"
                 href="#/about"

@@ -1166,7 +1166,7 @@ async function runSmoke(win, origin) {
     info.aboutInfo.updatePanel &&
     info.aboutInfo.hasInput &&
     info.aboutInfo.checkLabel === '检测更新' &&
-    info.aboutInfo.desktopFoot.includes('ORADRAW · v0.29.2 · 本机离线处理') &&
+    info.aboutInfo.desktopFoot.includes('ORADRAW · v0.29.3 · 本机离线处理') &&
     info.aboutInfo.desktopFoot.includes('开源许可') &&
     info.aboutInfo.desktopFoot.includes('jSquash · pica · Cropper.js') &&
     (expectUpdate ||
